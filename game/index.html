@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Senja Cup — a small soccer game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- Scoreboard + clock -->
+  <div id="hud">
+    <div class="team home"><span class="dot"></span><span class="tname">SENJA FC</span><span class="tscore" id="score-home">0</span></div>
+    <div id="clockbox"><div id="clock">00:00</div><div id="half">1ST HALF</div></div>
+    <div class="team away"><span class="tscore" id="score-away">0</span><span class="tname">TELUK UTD</span><span class="dot"></span></div>
+  </div>
+
+  <!-- Goal / half-time toast -->
+  <div id="toast" class="hidden"><div id="toast-text"></div><div id="toast-sub"></div></div>
+
+  <!-- Bottom-left: who you control + stamina -->
+  <div id="controlbar">
+    <div id="you">You: <b id="you-name">Bimo #7</b></div>
+    <div id="stamina"><div id="stamina-fill"></div><span>SPRINT</span></div>
+    <div id="keys">WASD move · SPACE pass · X shoot · SHIFT sprint · M mute</div>
+  </div>
+
+  <!-- Title screen -->
+  <div id="title" class="overlay">
+    <div class="panel">
+      <h1>SENJA CUP</h1>
+      <p class="tag">A small soccer game under the dusk floodlights</p>
+      <p>Senja FC host Teluk United in a 90-minute friendly at the cove ground.
+      You play the orange side — the white ring marks the player you control,
+      and control passes to the team-mate nearest the ball.</p>
+      <ul>
+        <li><b>WASD / arrows</b> — run &nbsp;·&nbsp; <b>SHIFT</b> — sprint (drains stamina)</li>
+        <li><b>SPACE</b> — pass to the most open team-mate</li>
+        <li><b>X</b> — shoot at the goal you are attacking</li>
+        <li>Win the ball back by staying glued to the carrier — a tackle steals it.</li>
+        <li>First half you attack the <b>right</b> goal; the ends swap at half time.</li>
+      </ul>
+      <button id="start-btn">KICK OFF</button>
+      <p class="hint">Click KICK OFF or press Enter. No network, no install — just this page.</p>
+    </div>
+  </div>
+
+  <!-- Full-time screen -->
+  <div id="fulltime" class="overlay hidden">
+    <div class="panel">
+      <h1 id="ft-title">FULL TIME</h1>
+      <div id="ft-score">SENJA FC 2 – 1 TELUK UTD</div>
+      <p id="ft-verdict">Senja take the friendly at the cove.</p>
+      <div id="ft-scorers"></div>
+      <button id="again-btn">PLAY AGAIN</button>
+      <p class="hint">Press R or click PLAY AGAIN.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
