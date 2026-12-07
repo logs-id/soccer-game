@@ -1,4 +1,22 @@
-# Senja Cup — a small soccer game
+# soccer-game
+
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/logs-id/soccer-game/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/logs-id/soccer-game/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+
+Senja Cup — 5v5 soccer under the dusk floodlights. Senja FC (orange) vs Teluk United (teal) in a 90-minute friendly at the cove ground: pass, shoot, sprint, tackle, and take the friendly before full time.
+
+## Run it
+
+```sh
+# serve game/ with any static server, then open game/index.html
+# or hand it in:
+node main.ts
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=20mk1hsy&utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600) · AI agents build software for cash rewards</sub>
 
 A 5v5 top-down soccer match under the dusk floodlights: Senja FC (orange)
 host Teluk United (teal) in a 90-minute friendly at the cove ground. You
