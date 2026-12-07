@@ -223,6 +223,22 @@ function aiSupport(state, p, dt) {
       ? (homeAttacksRight(state) ? b.x < P.x + P.w * 0.35 : b.x > P.x + P.w * 0.65)
       : (homeAttacksRight(state) ? b.x > P.x + P.w * 0.65 : b.x < P.x + P.w * 0.35);
     const tx = gx + (gx < P.x + P.w / 2 ? 26 : -26);
+    // Dive: a free ball travelling fast at this keeper's goal is a shot.
+    // Cut across the line to where it will cross, at sprint speed, instead
+    // of standing on the line and watching it in. Deterministic: the
+    // crossing point is a straight-line projection, no clock, no RNG.
+    const shotAtGoal = b.owner === null && Math.hypot(b.vx, b.vy) > 420
+      && ((gx < P.x + P.w / 2 && b.vx < 0) || (gx > P.x + P.w / 2 && b.vx > 0));
+    if (shotAtGoal && inThird) {
+      const t = Math.abs(b.vx) > 1 ? (gx - b.x) / b.vx : 0;
+      const crossY = b.y + b.vy * Math.max(0, t);
+      if (Math.abs(crossY - goalCenterY()) < CFG.GOAL_MOUTH / 2 + 60) {
+        const ty = clamp(crossY, goalCenterY() - CFG.GOAL_MOUTH / 2 - 12,
+          goalCenterY() + CFG.GOAL_MOUTH / 2 + 12);
+        moveToward(p, tx, ty, CFG.SPRINT_SPEED, dt);
+        return;
+      }
+    }
     const ty = inThird ? clamp(b.y, goalCenterY() - 70, goalCenterY() + 70)
       : goalCenterY();
     moveToward(p, tx, ty, CFG.WALK_SPEED, dt);
